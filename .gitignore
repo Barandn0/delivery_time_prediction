@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/
+230601020_BaranDogan_BYM447.docx
+230601020_BaranDogan_BYM447.pdf
+230601020_BaranDogan_BYM447.ipynb
+figures/
+scripts/
