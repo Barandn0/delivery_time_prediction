@@ -1,40 +1,40 @@
 # Delivery Time Prediction
 
-Bir yemek siparişinin kurye, mesafe, hava durumu, trafik yoğunluğu gibi özelliklerine bakarak
-teslimat süresini (dakika) tahmin eden uçtan uca bir regresyon projesi: keşifsel veri analizi,
-ön işleme, altı modelin karşılaştırılması, ablasyon çalışması, öğrenme/doğrulama eğrileri ve
-sistematik hata analizi içerir.
+An end-to-end regression project that predicts how long a food delivery will take (in minutes)
+based on features such as courier info, restaurant-to-customer distance, weather conditions,
+road traffic density, and vehicle type. Includes exploratory data analysis, preprocessing,
+a comparison of six models, an ablation study, learning/validation curves, and a systematic
+error analysis.
 
-## İçerik
+## Contents
 
-- `delivery_time_prediction.ipynb` — uçtan uca çalışan notebook (EDA, ön işleme, modelleme,
-  ablasyon, öğrenme eğrileri, hata analizi).
+- `delivery_time_prediction.ipynb` — end-to-end notebook (EDA, preprocessing, modeling,
+  ablation study, learning curves, error analysis).
 
-Ham veri dosyası boyut ve lisans nedeniyle bu depoya dahil edilmemiştir (aşağıya bakınız).
+The raw data file is not included in this repository due to size and licensing (see below).
 
-## Veri Seti
+## Dataset
 
 [Food Delivery Dataset (Kaggle, gauravmalik26)](https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset)
-— 45.593 satır, 20 ham sütun. Notebook'u çalıştırmadan önce veri dosyasını Kaggle'dan indirip
-`data/food_delivery_raw.csv` olarak kaydetmeniz gerekir.
+— 45,593 rows, 20 raw columns. Before running the notebook, download the dataset from Kaggle
+and save it as `data/food_delivery_raw.csv`.
 
-## Çalıştırma
+## Running the Notebook
 
-Notebook, [Google Colab](https://colab.research.google.com/) üzerinde ek kurulum gerektirmeden
-çalışacak şekilde hazırlanmıştır:
+The notebook is designed to run on [Google Colab](https://colab.research.google.com/) with no
+extra setup:
 
-1. `delivery_time_prediction.ipynb` dosyasını Colab'a yükleyin.
-2. `data/food_delivery_raw.csv` dosyasını Colab'daki `data/` klasörüne yükleyin.
-3. Hücreleri sırayla çalıştırın (`random_state=42` ile sonuçlar tekrarlanabilirdir).
+1. Upload `delivery_time_prediction.ipynb` to Colab.
+2. Upload `data/food_delivery_raw.csv` into a `data/` folder in Colab.
+3. Run the cells in order (results are reproducible via `random_state=42`).
 
-Yerelde çalıştırmak isterseniz: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`,
-`jupyter` paketleri gereklidir.
+To run locally, you'll need: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`,
+`jupyter`.
 
-## Sonuçlar (özet)
+## Results (summary)
 
-Altı modelin karşılaştırmasında **Random Forest** (n_estimators=150, max_depth=12) en iyi
-performansı vermiştir: test kümesinde **RMSE ≈ 3,93 dk**, **R² ≈ 0,823**. Ablasyon çalışması,
-en büyük katkının özellik mühendisliğinden (mesafe, hazırlık süresi gibi türetilmiş özellikler)
-geldiğini; ölçekleme ve aykırı değer müdahalesinin ağaç tabanlı model için nispeten etkisiz
-olduğunu göstermiştir. Detaylı analiz ve yorumlar notebook içindeki ilgili bölümlerdedir.
-
+Across six compared models, **Random Forest** (n_estimators=150, max_depth=12) performed best:
+**RMSE ≈ 3.93 min**, **R² ≈ 0.823** on the test set. The ablation study showed that feature
+engineering (e.g. distance and prep-time features) contributed the most to model performance,
+while scaling and outlier handling had relatively little effect on the tree-based model.
+See the relevant sections in the notebook for the full analysis and discussion.
