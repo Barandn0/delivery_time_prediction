@@ -38,7 +38,3 @@ en büyük katkının özellik mühendisliğinden (mesafe, hazırlık süresi gi
 geldiğini; ölçekleme ve aykırı değer müdahalesinin ağaç tabanlı model için nispeten etkisiz
 olduğunu göstermiştir. Detaylı analiz ve yorumlar notebook içindeki ilgili bölümlerdedir.
 
-## Yapay Zeka Araçları Kullanımı
-
-Bu projede Claude (Anthropic) yapay zekâ asistanından veri seti araştırması ve kod yazımında
-yardım alınmıştır.
